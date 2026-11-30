@@ -172,6 +172,47 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
  .bento{grid-template-columns:repeat(3,1fr)}
  .tile.big{grid-column:span 2}
 }
+/* Zeitleiste & Vergleich */
+.tlbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 8px 4px;margin:4px 0 12px;overflow-x:auto}
+.tlsvg{width:100%;display:block}.tlt{font:11px ui-monospace,Consolas,monospace;fill:var(--mut)}
+.tld circle{transition:r .15s}.tld:hover circle{r:7.5}.tld.off{opacity:.15}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--mut)}
+.chip.on{background:var(--panel2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--cyan)}
+.tl{position:relative;padding-left:4px}
+.tlera{margin:18px 0 8px}.tlera p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.tli{display:grid;grid-template-columns:50px 18px 1fr;align-items:start;gap:0;width:100%;text-align:left;background:none;border:0;padding:0;margin:0}
+.tly{font-size:13px;font-weight:800;color:var(--ac);padding-top:14px;text-align:right;padding-right:8px}
+.tldot{position:relative;align-self:stretch}.tldot::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.tldot::after{content:"";position:absolute;left:3px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px var(--bg)}
+.tlc{display:block;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:14px;padding:10px 12px;margin:5px 0 5px 6px;transition:transform .15s}
+.tli:hover .tlc{transform:translateX(3px)}
+.tlc b{display:block;font-size:15px}.tlc small{display:block;color:var(--mut);font-size:12px}.tlc em{display:block;font-style:normal;font-size:13px;margin-top:4px}
+.tlp{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.tlp i{display:block;height:100%;background:var(--ac)}
+.tlw{display:grid;grid-template-columns:50px 18px 1fr;font-size:12.5px;color:var(--mut);align-items:stretch}
+.tlw>span:first-child{text-align:right;padding:9px 8px 0 0;font-size:12px}
+.tldot.w::after{width:8px;height:8px;left:5px;top:12px;background:var(--mut)}
+.tlwt{padding:7px 0 7px 8px}
+.cmpsel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin:0 0 10px}
+.cmpsel select{width:100%;min-width:0;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px}
+.swap{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:0 12px;font-size:18px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmpc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:18px;padding:14px;min-width:0}
+.cmpc .ico{font-size:30px}.cmpc h3{margin:4px 0 2px;font-size:19px}.cmpc .tag{font-size:10.5px;letter-spacing:.1em;color:var(--ac)}
+.cmpc dl{margin:10px 0 0}.cmpc dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:9px}.cmpc dd{margin:2px 0 0;font-size:13.5px;overflow-wrap:anywhere}
+.cmpc small{color:var(--mut)}
+.cmpgo{margin-top:12px;width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:8px;font-size:13px}
+.duel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.duel .small{color:var(--mut);font-size:12.5px;margin:4px 0 8px}
+.drow{display:flex;flex-direction:column;gap:2px;margin:8px 0}.drow span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.dbar,.rk{display:grid;grid-template-columns:110px 1fr 92px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.dbar>i,.rk>i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.dbar>i>i,.rk>i>i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.dbar b,.rk b{text-align:right;font-size:12px;white-space:nowrap}
+.rk{width:100%;border:0;background:none;padding:3px 6px;border-radius:9px;text-align:left;grid-template-columns:24px 120px 1fr 80px}
+.rk .n{color:var(--mut);font-size:11px}.rk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk:hover{background:var(--panel2)}.rk.hi{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--ac);font-weight:700}
+@media(max-width:560px){.cmp{grid-template-columns:1fr 1fr;gap:6px}.cmpc{padding:10px}.cmpc h3{font-size:16px}.cmpc dd{font-size:12.5px}
+ .rk{grid-template-columns:18px 96px 1fr 74px;gap:5px;font-size:12px;padding:3px 2px}.rk b,.dbar b{font-size:11px}.dbar{grid-template-columns:78px 1fr 80px;gap:6px}.tlt{font-size:15px}}
 </style>
 </head>
 <body>
@@ -6388,10 +6429,14 @@ function viewHome(){const s=seen(),done=L.filter(l=>s[l.id]).length,best=store.g
  COS.forEach(co=>{const[d,n]=progCo(co.id),na=AREAS.filter(a=>a.co===co.id).length;h+=`<button class="tile" style="--ac:${col(co.c)}" onclick="go('#u-${co.id}')">
   <div class="ico">${co.icon}</div><div class="tag mono">${co.yrs.toUpperCase()}</div><h3 style="font-size:20px">${co.name}</h3><p>${co.desc}</p>
   <div class="bar"><span class="t"><i style="width:${d/n*100}%"></i></span><span class="mono">${d}/${n}</span></div></button>`});
+ h=h.replace('<div class="bento">',`<div class="bento"><button class="tile big" style="--ac:var(--gold)" onclick="go('#zeitleiste')"><div class="ico">🕰️</div><div class="tag mono">ZEITLEISTE · 1847 BIS 2015</div><h3 style="font-size:20px">Die große Zeitleiste</h3>
+  <p>Alle ${COS.length} Unternehmen nach Gründungsjahr – mit Weltereignissen zur Orientierung. Wer war zuerst da?</p><div class="bar"><span class="mono">Siemens 1847 → OpenAI 2015</span></div></button>
+  <button class="tile" style="--ac:var(--violet)" onclick="go('#vergleich')"><div class="ico">⚖️</div><div class="tag mono">VERGLEICH</div><h3 style="font-size:20px">Firmen vergleichen</h3>
+  <p>Zwei Firmen nebeneinander: Gründer, Sitz, Alter und Umsatz – plus Rangliste.</p><div class="bar"><span class="mono">z. B. BMW vs. Mercedes</span></div></button>`);
  h+=`<button class="tile" style="--ac:var(--cyan)" onclick="go('#quiz')"><div class="ico">🎯</div><div class="tag mono">QUIZ · ALLE</div><h3>Gemischtes Quiz</h3>
  <p>10 zufällige Fragen aus allen ${Q.length} Fragen.</p><div class="bar"><span class="mono">Bestwert: ${best==null?"–":best+" / 10"}</span></div></button>
  <div class="tile" style="--ac:var(--gold);box-shadow:none;border-style:dashed"><div class="ico">➕</div><div class="tag mono">BALD</div><h3>Weitere Unternehmen</h3><p>Neue Firmen kommen als eigene Pakete dazu.</p></div></div>
- <div class="note"><b>Hinweis:</b> Zahlen laut Unternehmensangaben, Stand 20. November 2026 – ohne Gewähr, keine Anlageberatung. Marken- und Produktnamen gehören den jeweiligen Unternehmen.</div>`;
+ <div class="note"><b>Hinweis:</b> Zahlen laut Unternehmensangaben, Stand 30. November 2026 – ohne Gewähr, keine Anlageberatung. Marken- und Produktnamen gehören den jeweiligen Unternehmen.</div>`;
  return h}
 function viewCompany(cid){const co=coOf(cid);if(!co)return viewHome();const as=AREAS.filter(a=>a.co===cid),best=store.get("best_"+cid,null),qn=Q.filter(q=>q.co===cid).length,[d,n]=progCo(cid);
  let h=`<button class="back" onclick="go('#start')">← Alle Unternehmen</button><div class="ahead" style="--ac:${col(co.c)}"><div class="ico">${co.icon}</div><h2 class="mono">${co.name}</h2><p><b class="mono" style="color:var(--ac)">${co.yrs}</b> · ${co.desc}</p>
@@ -6449,10 +6494,127 @@ function bindQuiz(){const z=quiz;if(!z||z.i>=z.qs.length)return;const q=z.qs[z.i
   <div class="qbtns"><button onclick="go('#l-${l.id}')">📖 Zur Lektion</button><button class="main" id="nx">${z.i<n-1?"Nächste Frage →":"Ergebnis anzeigen"}</button></div>`;
   $("#nx").onclick=()=>{z.i++;z.answered=false;route();window.scrollTo(0,0)}})}
 
+/* ---------- Zeitleiste & Vergleich ---------- */
+/* Umsatz: letztes volles Geschäftsjahr laut Unternehmensangaben. eur = grob in Euro umgerechnet
+   (Durchschnittskurse: 1 € ≈ 1,13 $ · 170 ¥ · 8,1 Yuan · 1.590 Won · 0,94 Franken · 7,46 Kronen · 35 Taiwan-$) */
+const BR={auto:["🚗","Autos"],chip:["🔲","Chips & Hardware"],net:["🌐","Internet & Software"],kons:["🛒","Essen & Konsum"],ind:["🏭","Industrie & Chemie"],luft:["✈️","Luft- & Raumfahrt"],unt:["🎬","Unterhaltung & Spiele"],fin:["🛡️","Versicherung"],ges:["💉","Gesundheit"],mode:["👟","Sport & Mode"]};
+const CD={
+bmw:{j:1916,b:"auto",g:"Karl Rapp, Gustav Otto, Franz Josef Popp",s:"München",l:"🇩🇪",u:"133,5 Mrd. €",uj:"2025",eur:133.5,f:"Startete mit Flugmotoren, nicht mit Autos."},
+nvidia:{j:1993,b:"chip",g:"Jensen Huang, Chris Malachowsky, Curtis Priem",s:"Santa Clara (USA)",l:"🇺🇸",u:"215,9 Mrd. $",uj:"GJ 2026",eur:191,f:"Gegründet bei einem Treffen in einem Diner."},
+apple:{j:1976,b:"chip",g:"Steve Jobs, Steve Wozniak, Ronald Wayne",s:"Cupertino (USA)",l:"🇺🇸",u:"478,8 Mrd. $",uj:"GJ 2026",eur:424,f:"Die ersten Computer entstanden in einer Garage."},
+microsoft:{j:1975,b:"net",g:"Bill Gates, Paul Allen",s:"Redmond (USA)",l:"🇺🇸",u:"331,8 Mrd. $",uj:"GJ 2026",eur:294,f:"Begann mit einer Programmiersprache für den Altair."},
+google:{j:1998,b:"net",g:"Larry Page, Sergey Brin",s:"Mountain View (USA)",l:"🇺🇸",u:"402,8 Mrd. $",uj:"2025",eur:356,f:"Entstand als Uni-Projekt in Stanford."},
+amazon:{j:1994,b:"net",g:"Jeff Bezos",s:"Seattle (USA)",l:"🇺🇸",u:"716,9 Mrd. $",uj:"2025",eur:634,f:"Verkaufte zuerst nur Bücher."},
+tesla:{j:2003,b:"auto",g:"Martin Eberhard, Marc Tarpenning (Elon Musk ab 2004)",s:"Austin (USA)",l:"🇺🇸",u:"94,8 Mrd. $",uj:"2025",eur:84,f:"Das erste Auto war der Roadster."},
+redbull:{j:1984,b:"kons",g:"Dietrich Mateschitz, Chaleo Yoovidhya",s:"Fuschl am See (Österreich)",l:"🇦🇹",u:"12,2 Mrd. €",uj:"2025",eur:12.2,f:"Die Idee kam von einem Getränk aus Thailand."},
+meta:{j:2004,b:"net",g:"Mark Zuckerberg und Studienfreunde",s:"Menlo Park (USA)",l:"🇺🇸",u:"201,0 Mrd. $",uj:"2025",eur:178,f:"Startete als Netzwerk für Harvard-Studenten."},
+cocacola:{j:1886,b:"kons",g:"John Pemberton (Apotheker)",s:"Atlanta (USA)",l:"🇺🇸",u:"47,9 Mrd. $",uj:"2025",eur:42,f:"Wurde zuerst in einer Apotheke verkauft."},
+ibm:{j:1911,b:"net",g:"Charles Flint (Zusammenschluss), später Thomas Watson",s:"Armonk (USA)",l:"🇺🇸",u:"67,5 Mrd. $",uj:"2025",eur:60,f:"Begann mit Lochkarten-Maschinen."},
+nintendo:{j:1889,b:"unt",g:"Fusajiro Yamauchi",s:"Kyoto (Japan)",l:"🇯🇵",u:"2,31 Bio. ¥",uj:"GJ bis März 2026",eur:13.6,f:"Stellte zuerst Spielkarten her."},
+huawei:{j:1987,b:"chip",g:"Ren Zhengfei",s:"Shenzhen (China)",l:"🇨🇳",u:"880,9 Mrd. Yuan",uj:"2025",eur:109,f:"Handelte anfangs mit Telefonanlagen."},
+ferrari:{j:1929,b:"auto",g:"Enzo Ferrari",s:"Maranello (Italien)",l:"🇮🇹",u:"7,15 Mrd. €",uj:"2025",eur:7.15,f:"War zuerst ein Rennstall, keine Autofabrik."},
+mcdonalds:{j:1940,b:"kons",g:"Richard und Maurice McDonald, später Ray Kroc",s:"Chicago (USA)",l:"🇺🇸",u:"26,9 Mrd. $",uj:"2025",eur:23.8,f:"Alle Restaurants zusammen verkaufen fast 140 Mrd. $."},
+disney:{j:1923,b:"unt",g:"Walt und Roy Disney",s:"Burbank (USA)",l:"🇺🇸",u:"94,4 Mrd. $",uj:"GJ 2025",eur:83.5,f:"Begann mit kurzen Zeichentrickfilmen."},
+boeing:{j:1916,b:"luft",g:"William Boeing",s:"Arlington (USA)",l:"🇺🇸",u:"89,5 Mrd. $",uj:"2025",eur:79,f:"Das erste Flugzeug war aus Holz und Stoff."},
+samsung:{j:1938,b:"chip",g:"Lee Byung-chul",s:"Suwon (Südkorea)",l:"🇰🇷",u:"333,6 Bio. Won",uj:"2025",eur:210,f:"Handelte zuerst mit Obst, Gemüse und Fisch."},
+nestle:{j:1866,b:"kons",g:"Henri Nestlé",s:"Vevey (Schweiz)",l:"🇨🇭",u:"89,5 Mrd. Franken",uj:"2025",eur:95,f:"Bekannt wurde Henri Nestlé mit Kindernahrung."},
+ikea:{j:1943,b:"kons",g:"Ingvar Kamprad",s:"Delft (Niederlande) / Älmhult (Schweden)",l:"🇸🇪",u:"44,6 Mrd. € (Verkäufe)",uj:"GJ 2025",eur:44.6,f:"Gründer Ingvar war damals 17 Jahre alt."},
+porsche:{j:1931,b:"auto",g:"Ferdinand Porsche",s:"Stuttgart",l:"🇩🇪",u:"36,3 Mrd. €",uj:"2025",eur:36.3,f:"War zuerst ein Konstruktionsbüro."},
+siemens:{j:1847,b:"ind",g:"Werner von Siemens, Johann Georg Halske",s:"München",l:"🇩🇪",u:"83,4 Mrd. €",uj:"GJ 2026",eur:83.4,f:"Begann mit Zeigertelegrafen in einer Berliner Werkstatt."},
+bosch:{j:1886,b:"ind",g:"Robert Bosch",s:"Gerlingen bei Stuttgart",l:"🇩🇪",u:"91,0 Mrd. €",uj:"2025",eur:91.0,f:"Gehört zum größten Teil einer Stiftung."},
+adidas:{j:1949,b:"mode",g:"Adolf „Adi“ Dassler",s:"Herzogenaurach",l:"🇩🇪",u:"24,8 Mrd. €",uj:"2025",eur:24.8,f:"Entstand nach dem Streit der Dassler-Brüder."},
+audi:{j:1910,b:"auto",g:"August Horch",s:"Ingolstadt",l:"🇩🇪",u:"65,5 Mrd. €",uj:"2025",eur:65.5,f:"„Audi“ ist Latein für „Horch!“."},
+mercedes:{j:1886,b:"auto",g:"Carl Benz, Gottlieb Daimler",s:"Stuttgart",l:"🇩🇪",u:"132,2 Mrd. €",uj:"2025",eur:132.2,f:"Benz meldete 1886 das erste Auto zum Patent an."},
+volkswagen:{j:1937,b:"auto",g:"Gegründet vom NS-Staat, Konstrukteur Ferdinand Porsche",s:"Wolfsburg",l:"🇩🇪",u:"321,9 Mrd. €",uj:"2025",eur:321.9,f:"Der Käfer wurde über 21 Millionen Mal gebaut."},
+netflix:{j:1997,b:"unt",g:"Reed Hastings, Marc Randolph",s:"Los Gatos (USA)",l:"🇺🇸",u:"45,2 Mrd. $",uj:"2025",eur:40,f:"Verschickte zuerst DVDs per Post."},
+toyota:{j:1937,b:"auto",g:"Kiichiro Toyoda",s:"Toyota City (Japan)",l:"🇯🇵",u:"50,68 Bio. ¥",uj:"GJ bis März 2026",eur:298,f:"Die Familie baute zuerst Webstühle."},
+nike:{j:1964,b:"mode",g:"Phil Knight, Bill Bowerman",s:"Beaverton (USA)",l:"🇺🇸",u:"46,4 Mrd. $",uj:"GJ bis Mai 2026",eur:41,f:"Verkaufte zuerst Schuhe aus dem Kofferraum."},
+openai:{j:2015,b:"net",g:"Sam Altman, Elon Musk, Ilya Sutskever u. a.",s:"San Francisco (USA)",l:"🇺🇸",u:"13,1 Mrd. $",uj:"2025",eur:11.6,f:"Startete als gemeinnütziges Forschungslabor."},
+spacex:{j:2002,b:"luft",g:"Elon Musk",s:"Starbase (USA)",l:"🇺🇸",u:"18,7 Mrd. $",uj:"2025",eur:16.5,f:"Die ersten drei Raketenstarts gingen schief."},
+tsmc:{j:1987,b:"chip",g:"Morris Chang",s:"Hsinchu (Taiwan)",l:"🇹🇼",u:"3,81 Bio. Taiwan-$",uj:"2025",eur:108,f:"Baut nur Chips für andere – eigene Produkte hat TSMC nicht."},
+alibaba:{j:1999,b:"net",g:"Jack Ma und 17 Mitgründer",s:"Hangzhou (China)",l:"🇨🇳",u:"1.024 Mrd. Yuan",uj:"GJ bis März 2026",eur:126,f:"Gegründet in Jack Mas Wohnung."},
+asml:{j:1984,b:"chip",g:"Philips und ASM International",s:"Veldhoven (Niederlande)",l:"🇳🇱",u:"32,7 Mrd. €",uj:"2025",eur:32.7,f:"Startete in einer Baracke neben einem Philips-Gebäude."},
+lego:{j:1932,b:"unt",g:"Ole Kirk Christiansen",s:"Billund (Dänemark)",l:"🇩🇰",u:"83,5 Mrd. Kronen",uj:"2025",eur:11.2,f:"Machte zuerst Holzspielzeug."},
+airbus:{j:1970,b:"luft",g:"Frankreich, Deutschland (später auch Spanien, Großbritannien)",s:"Leiden (Niederlande) / Toulouse",l:"🇪🇺",u:"73,4 Mrd. €",uj:"2025",eur:73.4,f:"Entstand, damit Europa gegen die USA bestehen kann."},
+spotify:{j:2006,b:"unt",g:"Daniel Ek, Martin Lorentzon",s:"Stockholm (Schweden)",l:"🇸🇪",u:"17,2 Mrd. €",uj:"2025",eur:17.2,f:"Sollte eine legale Alternative zu Raubkopien sein."},
+novonordisk:{j:1923,b:"ges",g:"August und Marie Krogh, Harald Pedersen u. a.",s:"Bagsværd (Dänemark)",l:"🇩🇰",u:"309,1 Mrd. Kronen",uj:"2025",eur:41.4,f:"Begann mit Insulin gegen Diabetes."},
+sap:{j:1972,b:"net",g:"Dietmar Hopp, Hasso Plattner, Claus Wellenreuther, Klaus Tschira, Hans-Werner Hector",s:"Walldorf",l:"🇩🇪",u:"36,8 Mrd. €",uj:"2025",eur:36.8,f:"Programmierte nachts auf den Rechnern des ersten Kunden."},
+basf:{j:1865,b:"ind",g:"Friedrich Engelhorn",s:"Ludwigshafen",l:"🇩🇪",u:"59,7 Mrd. €",uj:"2025",eur:59.7,f:"Stellte zuerst künstliche Farben her."},
+allianz:{j:1890,b:"fin",g:"Carl von Thieme, Wilhelm von Finck",s:"München",l:"🇩🇪",u:"186,9 Mrd. € (Geschäftsvolumen)",uj:"2025",eur:186.9,f:"Wurde in Berlin gegründet, sitzt heute in München."},
+intel:{j:1968,b:"chip",g:"Robert Noyce, Gordon Moore",s:"Santa Clara (USA)",l:"🇺🇸",u:"52,9 Mrd. $",uj:"2025",eur:46.8,f:"Baute 1971 den ersten Mikroprozessor zum Kaufen."},
+amd:{j:1969,b:"chip",g:"Jerry Sanders und sieben Mitgründer",s:"Santa Clara (USA)",l:"🇺🇸",u:"34,6 Mrd. $",uj:"2025",eur:30.6,f:"War lange die ewige Nummer zwei hinter Intel."},
+sony:{j:1946,b:"unt",g:"Masaru Ibuka, Akio Morita",s:"Tokio (Japan)",l:"🇯🇵",u:"12,48 Bio. ¥",uj:"GJ bis März 2026",eur:73.4,f:"Das erste Produkt war ein Reiskocher – ein Flop."}
+};
+/* Weltereignisse als Orientierung */
+const WELT=[[1871,"Gründung des Deutschen Reichs"],[1914,"Erster Weltkrieg beginnt"],[1929,"Weltwirtschaftskrise"],[1939,"Zweiter Weltkrieg beginnt"],[1949,"Gründung der Bundesrepublik"],[1969,"Erste Mondlandung"],[1989,"Fall der Berliner Mauer"],[1993,"Das World Wide Web wird für alle freigegeben"],[2002,"Der Euro wird Bargeld"],[2007,"Das erste iPhone kommt"],[2022,"ChatGPT erscheint"]];
+const NOWY=2026;
+function cd(id){return CD[id]||{}}
+function coSorted(){return COS.filter(c=>CD[c.id]).slice().sort((a,b)=>cd(a.id).j-cd(b.id).j||a.name.localeCompare(b.name))}
+let tlFilter="all";
+function viewTimeline(){const list=coSorted(),min=1840,max=NOWY,W=1000;
+ let h=`<button class="back" onclick="go('#start')">← Alle Unternehmen</button><div class="ahead" style="--ac:var(--gold)"><div class="ico">🕰️</div><h2 class="mono">Die große Zeitleiste</h2>
+ <p>Alle ${list.length} Unternehmen nach Gründungsjahr – von ${cd(list[0].id).j} bis ${cd(list[list.length-1].id).j}. Tippe auf eine Firma, um ihre Geschichte zu starten.</p></div>`;
+ /* Übersichts-Leiste */
+ const x=y=>((y-min)/(max-min)*(W-40)+20).toFixed(1);
+ let svg=`<svg viewBox="0 0 ${W} 120" class="tlsvg" role="img" aria-label="Gründungsjahre im Überblick"><line x1="20" y1="70" x2="${W-20}" y2="70" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>`;
+ for(let d=1850;d<=2020;d+=25){svg+=`<line x1="${x(d)}" y1="64" x2="${x(d)}" y2="76" stroke="var(--mut)" stroke-width="1.5"/><text x="${x(d)}" y="98" text-anchor="middle" class="tlt">${d}</text>`}
+ const stack={};list.forEach(c=>{const j=cd(c.id).j,k=Math.round(j/4);stack[k]=(stack[k]||0)+1;const lvl=stack[k]-1;
+  const show=tlFilter==="all"||cd(c.id).b===tlFilter;
+  svg+=`<g class="tld${show?"":" off"}" onclick="go('#u-${c.id}')" style="cursor:pointer"><title>${c.name} · ${j}</title><circle cx="${x(j)}" cy="${(56-lvl*11).toFixed(1)}" r="5.2" fill="${col(c.c)}" stroke="var(--bg)" stroke-width="1.5"/></g>`});
+ svg+=`<text x="${W-20}" y="116" text-anchor="end" class="tlt">heute (${NOWY})</text></svg>`;
+ h+=`<div class="tlbox">${svg}</div>`;
+ /* Filter */
+ h+=`<div class="chips"><button class="chip ${tlFilter==="all"?"on":""}" onclick="tlFilter='all';route()">Alle</button>`+Object.entries(BR).filter(([k])=>list.some(c=>cd(c.id).b===k)).map(([k,[i,n]])=>`<button class="chip ${tlFilter===k?"on":""}" onclick="tlFilter='${k}';route()">${i} ${n}</button>`).join("")+`</div>`;
+ /* Liste nach Jahrhundert-Abschnitten */
+ const eras=[[0,1899,"19. Jahrhundert","Telegraf, Chemie, die ersten Autos"],[1900,1945,"1900 bis 1945","Zwischen zwei Weltkriegen"],[1946,1979,"1946 bis 1979","Wiederaufbau und Wirtschaftswunder"],[1980,1999,"1980 bis 1999","Computer, Handys, Internet"],[2000,2100,"Ab 2000","Internet-Riesen, Raumfahrt und KI"]];
+ h+=`<div class="tl">`;
+ eras.forEach(([a,b,t,sub])=>{const cs=list.filter(c=>{const j=cd(c.id).j;return j>=a&&j<=b&&(tlFilter==="all"||cd(c.id).b===tlFilter)});
+  const ws=tlFilter==="all"?WELT.filter(w=>w[0]>=a&&w[0]<=b):[];if(!cs.length)return;
+  h+=`<div class="tlera"><div class="kicker mono">${t.toUpperCase()}</div><p>${sub} · ${cs.length} ${cs.length===1?"Unternehmen":"Unternehmen"}</p></div>`;
+  const items=[...cs.map(c=>({y:cd(c.id).j,c})),...ws.map(w=>({y:w[0],w:w[1]}))].sort((p,q)=>p.y-q.y||(p.w?-1:1));
+  items.forEach(it=>{if(it.w){h+=`<div class="tlw"><span class="mono">${it.y}</span><span class="tldot w"></span><span class="tlwt">🌍 ${it.w}</span></div>`;return}
+   const c=it.c,d=cd(c.id),[dd,nn]=progCo(c.id);
+   h+=`<button class="tli" style="--ac:${col(c.c)}" onclick="go('#u-${c.id}')"><span class="tly mono">${d.j}</span><span class="tldot"></span>
+   <span class="tlc"><b>${c.icon} ${c.name}</b><small>${d.l} ${d.s} · vor ${NOWY-d.j} Jahren</small><em>${d.f}</em><i class="tlp"><i style="width:${dd/nn*100}%"></i></i></span></button>`})});
+ h+=`</div><div class="note"><b>Tipp:</b> Die grauen Zeilen mit 🌍 sind Weltereignisse zur Orientierung – so siehst du, was gerade in der Welt los war, als eine Firma gegründet wurde.</div>`;
+ return h}
+/* Vergleich */
+const PAIRS=[["bmw","mercedes"],["intel","amd"],["nvidia","amd"],["apple","samsung"],["boeing","airbus"],["nike","adidas"],["cocacola","redbull"],["sony","nintendo"],["netflix","disney"],["tesla","toyota"],["volkswagen","toyota"],["google","microsoft"]];
+function fmtE(v){return v==null?"–":(v>=100?Math.round(v):v.toLocaleString("de-DE",{maximumFractionDigits:1}))+" Mrd. €"}
+function viewCompare(a,b){const ids=coSorted().map(c=>c.id);if(!ids.includes(a))a="bmw";if(!ids.includes(b)||b===a)b=a==="mercedes"?"bmw":"mercedes";
+ const A=coOf(a),B=coOf(b),da=cd(a),db=cd(b);
+ const opt=sel=>COS.filter(c=>CD[c.id]).slice().sort((p,q)=>p.name.localeCompare(q.name,"de")).map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${c.icon} ${c.name}</option>`).join("");
+ let h=`<button class="back" onclick="go('#start')">← Alle Unternehmen</button><div class="ahead" style="--ac:var(--violet)"><div class="ico">⚖️</div><h2 class="mono">Unternehmen vergleichen</h2>
+ <p>Wähle zwei Firmen und sieh sie nebeneinander: Gründung, Gründer, Sitz und Umsatz.</p></div>
+ <div class="cmpsel"><select id="ca" aria-label="Erstes Unternehmen">${opt(a)}</select><button class="swap" onclick="go('#v-${b}-${a}')" title="Tauschen">⇄</button><select id="cb" aria-label="Zweites Unternehmen">${opt(b)}</select></div>
+ <div class="chips">${PAIRS.map(([p,q])=>`<button class="chip ${(p===a&&q===b)||(p===b&&q===a)?"on":""}" onclick="go('#v-${p}-${q}')">${coOf(p).name} vs. ${coOf(q).name}</button>`).join("")}</div>`;
+ const card=(c,d)=>{const[dd,nn]=progCo(c.id);return `<div class="cmpc" style="--ac:${col(c.c)}"><div class="ico">${c.icon}</div><h3>${c.name}</h3><div class="tag mono">${BR[d.b][0]} ${BR[d.b][1].toUpperCase()}</div>
+  <dl><dt>Gegründet</dt><dd><b class="mono">${d.j}</b> · vor ${NOWY-d.j} Jahren</dd><dt>Gründer</dt><dd>${d.g}</dd><dt>Sitz</dt><dd>${d.l} ${d.s}</dd>
+  <dt>Umsatz</dt><dd><b>${d.u}</b>${d.uj?` <small>(${d.uj})</small>`:""}</dd><dt>Gut zu wissen</dt><dd>${d.f}</dd><dt>In der App</dt><dd>${nn} Lektionen · ${dd} gesehen</dd></dl>
+  <button class="cmpgo" onclick="go('#u-${c.id}')">Zur Geschichte →</button></div>`};
+ h+=`<div class="cmp">${card(A,da)}${card(B,db)}</div>`;
+ /* Duell-Balken */
+ const older=da.j===db.j?null:(da.j<db.j?A:B);
+ h+=`<div class="duel"><div class="kicker mono">IM DIREKTVERGLEICH</div>
+ <div class="drow"><span>Älter</span><b>${older?`${older.icon} ${older.name} – ${Math.abs(da.j-db.j)} Jahre früher gegründet`:"Beide im selben Jahr gegründet"}</b></div>`;
+ if(da.eur!=null&&db.eur!=null){const m=Math.max(da.eur,db.eur),big=da.eur>=db.eur?A:B,f=Math.max(da.eur,db.eur)/Math.min(da.eur,db.eur);
+  h+=`<div class="drow"><span>Umsatz</span><b>${f<1.1?"Beide machen etwa gleich viel Umsatz":`${big.icon} ${big.name} – etwa ${f.toLocaleString("de-DE",{maximumFractionDigits:1})}-mal so viel`}</b></div>
+  ${[[A,da],[B,db]].map(([c,d])=>`<div class="dbar" style="--ac:${col(c.c)}"><span>${c.name}</span><i><i style="width:${(d.eur/m*100).toFixed(1)}%"></i></i><b class="mono">≈ ${fmtE(d.eur)}</b></div>`).join("")}`}
+ else h+=`<div class="drow"><span>Umsatz</span><b>Für ${(da.eur==null?A:B).name} gibt es in der App keine Umsatzzahl – deshalb kein Umsatzvergleich.</b></div>`;
+ h+=`</div>`;
+ /* Rangliste */
+ const rk=coSorted().filter(c=>cd(c.id).eur!=null).sort((p,q)=>cd(q.id).eur-cd(p.id).eur),mx=cd(rk[0].id).eur;
+ h+=`<div class="duel"><div class="kicker mono">RANGLISTE NACH UMSATZ</div><p class="small">Alle Firmen, grob in Euro umgerechnet. Deine zwei Firmen sind hervorgehoben – tippe auf eine andere, um sie rechts einzusetzen.</p>
+ ${rk.map((c,i)=>`<button class="rk ${c.id===a||c.id===b?"hi":""}" style="--ac:${col(c.c)}" onclick="go('#v-${a}-${c.id===a||c.id===b?b:c.id}')"><span class="mono n">${i+1}</span><span class="nm">${c.icon} ${c.name}</span><i><i style="width:${(cd(c.id).eur/mx*100).toFixed(1)}%"></i></i><b class="mono">${fmtE(cd(c.id).eur)}</b></button>`).join("")}</div>
+ <div class="note"><b>So wurde gerechnet:</b> Umsatz im letzten vollen Geschäftsjahr laut Unternehmensangaben. Firmen in Dollar, Yen, Yuan, Won, Franken, Kronen oder Taiwan-Dollar sind grob in Euro umgerechnet (z. B. 1 € ≈ 1,13 $ oder 170 Yen) – das ist eine Schätzung. Geschäftsjahre enden nicht überall im Dezember. Bei IKEA zählen die Verkäufe, bei der Allianz das Geschäftsvolumen, bei McDonald's nur der Umsatz des Konzerns selbst.</div>`;
+ return h}
+function bindCompare(){const ca=$("#ca"),cb=$("#cb");if(!ca)return;const f=()=>{let x=ca.value,y=cb.value;if(x===y){y=COS.find(c=>CD[c.id]&&c.id!==x).id}go('#v-'+x+'-'+y)};ca.onchange=f;cb.onchange=f}
+
 /* ---------- Seitenleiste (PC) ---------- */
 function renderSide(cur){const s=seen(),qv=(store._q||"").toLowerCase();
  let h=`<div class="brand" onclick="go('#start')"><div class="logo">🏭</div><div><b class="mono">UNTERNEHMENS-SCHULE</b><small>${L.filter(l=>s[l.id]).length}/${L.length} gesehen</small></div></div>
- <input id="sq" placeholder="🔍 Lektion suchen …" value="${esc(store._q||"")}">`;
+ <input id="sq" placeholder="🔍 Lektion suchen …" value="${esc(store._q||"")}">
+ <button class="si mono ${cur==="zeitleiste"?"on":""}" style="margin-top:12px;font-weight:800;color:var(--gold)" onclick="go('#zeitleiste')">🕰️ ZEITLEISTE</button><button class="si mono ${cur==="vergleich"?"on":""}" style="font-weight:800;color:var(--violet)" onclick="go('#vergleich')">⚖️ VERGLEICH</button>`;
  COS.forEach(co=>{let ch="";
   AREAS.filter(a=>a.co===co.id).forEach(a=>{const ls=L.filter(l=>l.a===a.id&&(!qv||(co.name+" "+l.title+" "+l.sub+" "+l.steps.join(" ")).toLowerCase().includes(qv)));if(!ls.length)return;
    ch+=`<div class="sg mono" style="color:${col(a.c)}">${a.icon} ${a.name.toUpperCase()}</div>`;
@@ -6467,6 +6629,8 @@ function route(){stopPlayer();const h=location.hash||"#start";const m=h.slice(1)
  if(m.startsWith("u-")){v.innerHTML=viewCompany(m.slice(2))}
  else if(m.startsWith("b-")){v.innerHTML=viewArea(m.slice(2))}
  else if(m.startsWith("l-")){const id=m.slice(2);v.innerHTML=viewLesson(id);cur=id;const l=L.find(x=>x.id===id);if(l)startPlayer(l)}
+ else if(m==="zeitleiste"){v.innerHTML=viewTimeline();cur=m}
+ else if(m==="vergleich"||m.startsWith("v-")){const pr=m.startsWith("v-")?m.slice(2).split("-"):["bmw","mercedes"];v.innerHTML=viewCompare(pr[0],pr[1]);bindCompare();cur="vergleich"}
  else if(m==="quiz"){v.innerHTML=viewQuiz("all");bindQuiz();cur="quiz"}
  else if(m.startsWith("q-")&&coOf(m.slice(2))){v.innerHTML=viewQuiz(m.slice(2));bindQuiz();cur=m}
  else v.innerHTML=viewHome();
