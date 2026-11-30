@@ -25,6 +25,30 @@
  --road:#b6c1d1;--blk:#dfe6ef;--scene:#f8fafc;--body:#dbe4f0;--glass:#b9e3f2;--white:#ffffff;--ink:#0a0f18;--tire:#1e293b;
  --shadow:0 8px 24px rgba(15,23,42,.08);
 }
+[data-theme="midnight"]{
+ --bg:#050a1f;--panel:#0b1433;--panel2:#111c44;--line:#1c2a5e;--tx:#e3e9ff;--mut:#8f9cc8;
+ --gold:#fbbf24;--cyan:#38bdf8;--green:#34d399;--violet:#a78bfa;--red:#fb7185;--blue:#60a5fa;--pink:#f472b6;--orange:#fb923c;
+ --road:#24306a;--blk:#121c45;--scene:#070e28;--body:#18245a;--glass:#0c3a5c;--white:#ffffff;--ink:#050a1f;--tire:#02040d;
+ --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+[data-theme="gray"]{
+ --bg:#1c1d20;--panel:#26282c;--panel2:#2f3236;--line:#3d4046;--tx:#ececee;--mut:#a0a3aa;
+ --gold:#f5b301;--cyan:#2dd4bf;--green:#4ade80;--violet:#a78bfa;--red:#f43f5e;--blue:#60a5fa;--pink:#f472b6;--orange:#fb923c;
+ --road:#4a4e55;--blk:#303338;--scene:#202226;--body:#383b41;--glass:#28474f;--white:#ffffff;--ink:#16171a;--tire:#0b0c0d;
+ --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme="black"]{
+ --bg:#000000;--panel:#0a0a0a;--panel2:#141414;--line:#242424;--tx:#f2f2f2;--mut:#8c8c8c;
+ --gold:#f5b301;--cyan:#22d3ee;--green:#22c55e;--violet:#a78bfa;--red:#f43f5e;--blue:#3b82f6;--pink:#f472b6;--orange:#fb923c;
+ --road:#2a2a2a;--blk:#151515;--scene:#050505;--body:#1c1c1c;--glass:#0b3b4f;--white:#ffffff;--ink:#000000;--tire:#000000;
+ --shadow:none;
+}
+[data-theme="sepia"]{
+ --bg:#f3ead8;--panel:#fbf5e8;--panel2:#f0e5cf;--line:#dccbaa;--tx:#3b2f20;--mut:#7a6650;
+ --gold:#a86f05;--cyan:#0f7d8c;--green:#3f7d20;--violet:#7547b8;--red:#b9342b;--blue:#2f5fa8;--pink:#b8336a;--orange:#c25a0f;
+ --road:#c9b48f;--blk:#e6d8bb;--scene:#f8f0e0;--body:#e3d3b2;--glass:#bcdbd6;--white:#ffffff;--ink:#2a2014;--tire:#3b2f20;
+ --shadow:0 8px 24px rgba(80,55,20,.10);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:var(--bg)}html,body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .mono{font-family:ui-monospace,"JetBrains Mono","SF Mono",Consolas,monospace}
@@ -39,11 +63,19 @@ header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:
 .brand b{display:block;font-size:13px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
 .brand>div:last-child{min-width:0}
-.theme{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
-.theme button{border:0;background:none;padding:5px 8px;border-radius:9px;font-size:12px;color:var(--mut);white-space:nowrap}
-.theme button.on{background:var(--panel2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line)}
-.theme button span{display:none}
-@media(min-width:520px){.theme button span{display:inline}}
+.theme{position:relative;flex:none}
+.theme>button{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:12px;color:var(--tx);white-space:nowrap}
+.theme>button span.n{display:none}
+@media(min-width:520px){.theme>button span.n{display:inline}}
+.theme>button .car{color:var(--mut);font-size:10px}
+.tmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:none;z-index:50}
+.theme.open .tmenu{display:block}
+.tmenu .th{font-size:10px;letter-spacing:.14em;color:var(--mut);padding:4px 8px 6px;font-weight:700}
+.tmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px;border-radius:9px;font-size:13px;color:var(--tx);text-align:left}
+.tmenu button:hover{background:var(--panel2)}
+.tmenu button.on{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.tmenu button.on::after{content:"✓";margin-left:auto;color:var(--green);font-weight:700}
+.tmenu i{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(128,128,128,.45)}
 @media(max-width:420px){.brand b{font-size:11.5px;letter-spacing:.02em}}
 .hero{padding:6px 2px 14px}
 .hero h1{font-size:24px;line-height:1.15;margin:4px 0 6px;letter-spacing:.02em}
@@ -149,23 +181,28 @@ footer{margin-top:26px;color:var(--mut);font-size:11.5px;text-align:center}
   <header class="top">
    <div class="brand" onclick="go('#start')"><div class="logo">🏭</div><div><b class="mono">BAYAZIT UNTERNEHMENS-SCHULE</b><small>Wie Firmen entstehen · 45 Unternehmen</small></div></div>
    <div class="theme" id="theme">
-    <button data-m="dark" title="Dunkel">☾<span> Dunkel</span></button>
-    <button data-m="light" title="Hell">☀<span> Hell</span></button>
-    <button data-m="auto" title="Automatisch">◐<span> Auto</span></button>
+    <button id="tbtn" aria-haspopup="true" title="Design wählen"><b id="tico">☾</b><span class="n" id="tname">Dunkel</span><span class="car">▾</span></button>
+    <div class="tmenu" id="tmenu"><div class="th mono">DESIGN</div></div>
    </div>
   </header>
   <div id="view"></div>
-  <footer>Bayazit Unternehmens-Schule · Lern-App · Stand: 20. November 2026 · Zahlen laut Unternehmensangaben, ohne Gewähr, keine Anlageberatung · Alle Marken- und Produktnamen gehören ihren Inhabern</footer>
+  <footer>Bayazit Unternehmens-Schule · Lern-App · Stand: 30. November 2026 · Zahlen laut Unternehmensangaben, ohne Gewähr, keine Anlageberatung · Alle Marken- und Produktnamen gehören ihren Inhabern</footer>
  </main>
 </div>
 <script>
 "use strict";
 const store={get(k,d){try{const v=localStorage.getItem("firma_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("firma_"+k,JSON.stringify(v))}catch(e){}}};
 const mq=window.matchMedia?matchMedia("(prefers-color-scheme: light)"):null;
-function applyTheme(){const m=store.get("theme","dark");const t=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",t);
- document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
- const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t==="light"?"#eef2f7":"#070b12";}
-document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>{store.set("theme",b.dataset.m);applyTheme()});
+const THEMES=[["auto","◐","Auto","linear-gradient(135deg,#eef2f7 50%,#070b12 50%)"],["light","☀","Hell","#eef2f7"],["dark","☾","Dunkel","#070b12"],["midnight","✦","Mitternacht","#0b1433"],["gray","◑","Grau","#26282c"],["black","●","Schwarz","#000"],["sepia","❦","Sepia","#f3ead8"]];
+const TCOL={dark:"#070b12",light:"#eef2f7",midnight:"#050a1f",gray:"#1c1d20",black:"#000000",sepia:"#f3ead8"};
+(function(){const m=document.getElementById("tmenu");THEMES.forEach(([k,ic,n,c])=>{const b=document.createElement("button");b.dataset.m=k;b.innerHTML='<i style="background:'+c+'"></i>'+n;b.onclick=e=>{e.stopPropagation();store.set("theme",k);applyTheme();document.getElementById("theme").classList.remove("open")};m.appendChild(b)});
+ document.getElementById("tbtn").onclick=e=>{e.stopPropagation();document.getElementById("theme").classList.toggle("open")};
+ document.addEventListener("click",e=>{if(!e.target.closest("#theme"))document.getElementById("theme").classList.remove("open")});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("theme").classList.remove("open")});})();
+function applyTheme(){let m=store.get("theme","dark");if(!THEMES.some(t=>t[0]===m))m="dark";const t=m==="auto"?(mq&&mq.matches?"light":"dark"):m;document.documentElement.setAttribute("data-theme",t);
+ const d=THEMES.find(x=>x[0]===m);document.getElementById("tico").textContent=d[1];document.getElementById("tname").textContent=d[2];
+ document.querySelectorAll("#tmenu button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=TCOL[t];}
 if(mq&&mq.addEventListener)mq.addEventListener("change",applyTheme);
 applyTheme();
 
